@@ -2,152 +2,232 @@
 <html lang="ja" data-lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>修理依頼 | Anova MM Tech</title>
-  <meta name="description" content="Anova MM Tech：iPhone・ゲーム機・コントローラーの修理 — Reparo de iPhone, consoles e controles.">
-  <meta name="theme-color" content="#1e3a8a">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Anova MM Tech | 郵送修理・コントローラーカスタム</title>
+  <meta name="description" content="愛知県西尾市のAnova MM Tech。iPhone・PS5/PS4・コントローラー・PCの修理とカスタムを全国から郵送で受付。Conserto e upgrade de iPhone, consoles e controles pelo correio.">
+  <meta name="theme-color" content="#0b1730">
+  <meta property="og:title" content="Anova MM Tech · 郵送修理・カスタム">
+  <meta property="og:description" content="iPhone・ゲーム機・コントローラーの修理とカスタム。全国から郵送OK。">
+  <meta property="og:image" content="assets/img/obra-02-joker.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
   <script>
-    // Idioma: escolha salva > idioma do celular (português -> pt, resto -> japonês)
     (function () {
-      let l = null;
+      var l = null;
       try { l = localStorage.getItem("yuso-shuri-lang"); } catch (_) {}
       if (!l) l = /^pt/i.test(navigator.language || "") ? "pt" : "ja";
-      document.documentElement.dataset.lang = l;
-      document.documentElement.lang = l;
+      document.documentElement.dataset.lang = document.documentElement.lang = l;
     })();
   </script>
 </head>
 <body>
 
-<header class="top slim">
-  <div class="lang-toggle" role="group" aria-label="Idioma / 言語">
-    <button type="button" data-set-lang="ja">日本語</button>
-    <button type="button" data-set-lang="pt">Português</button>
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="index.html" aria-label="Anova MM Tech"><b>ANOVA</b><span>MM TECH</span></a>
+    <nav class="menu" aria-label="Menu">
+      <a href="#servicos"><span lang="ja">サービス</span><span lang="pt">Serviços</span></a>
+      <a href="#trabalhos"><span lang="ja">実績</span><span lang="pt">Trabalhos</span></a>
+      <a href="guia.html"><span lang="ja">送り方・FAQ</span><span lang="pt">Como enviar</span></a>
+      <a href="pedido.html"><span lang="ja">修理を依頼</span><span lang="pt">Pedir conserto</span></a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="言語 / Idioma">
+      <button type="button" data-set-lang="ja">日本語</button>
+      <button type="button" data-set-lang="pt">Português</button>
+    </div>
   </div>
-  <div class="brand">ANOVA MM TECH · 郵送修理</div>
-  <h1><span lang="ja">修理のご依頼</span><span lang="pt">Pedir reparo</span></h1>
 </header>
 
-<main class="wrap">
-  <form id="repairForm" class="card lift" novalidate>
-    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-
-    <!-- Navegação entre as telas -->
-    <div class="wz-head">
-      <button type="button" class="wz-back" id="wz-back" hidden>‹ <span lang="ja">戻る</span><span lang="pt">Voltar</span></button>
-      <div class="wz-dots" id="wz-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    </div>
-    <div class="box box-info hidden" id="estimate" style="margin-bottom:14px">
-      <div class="estimate">
-        <span><span lang="ja">目安料金</span><span lang="pt">Estimativa</span></span>
-        <strong id="estimate-value"></strong>
-      </div>
-    </div>
-
-    <!-- 1. Aparelho -->
-    <section class="wz" data-step="1">
-      <h2 class="wz-title"><span lang="ja">修理するものは？</span><span lang="pt">O que vai consertar?</span></h2>
-      <div class="seg seg-big" id="tipo">
-        <button type="button" data-tipo="iphone"><span class="ico">📱</span>iPhone</button>
-        <button type="button" data-tipo="console"><span class="ico">🎮</span><span lang="ja">ゲーム機</span><span lang="pt">Console</span></button>
-        <button type="button" data-tipo="controle"><span class="ico">🕹️</span><span lang="ja">コントローラー</span><span lang="pt">Controle</span></button>
-      </div>
-      <div class="msg err hidden" id="tipo-msg"><span lang="ja">選んでください</span><span lang="pt">Escolha uma opção</span></div>
-    </section>
-
-    <!-- 2. Modelo -->
-    <section class="wz" data-step="2" hidden>
-      <h2 class="wz-title"><span lang="ja">機種は？</span><span lang="pt">Qual é o modelo?</span></h2>
-      <input type="hidden" id="model">
-      <div id="models"></div>
-      <div class="field hidden" id="other-model-wrap" style="margin-top:12px">
-        <input type="text" id="other-model" data-ph-ja="機種名を入力" data-ph-pt="Digite o modelo">
-        <button type="button" class="btn btn-primary" data-next="3" style="margin-top:10px"><span lang="ja">次へ</span><span lang="pt">Próximo</span> ›</button>
-      </div>
-      <div class="msg err hidden" id="model-msg"><span lang="ja">機種を選んでください</span><span lang="pt">Escolha o modelo</span></div>
-    </section>
-
-    <!-- 3. Serviço (só os que servem para o modelo; com opções, ex.: Hall Effect ou TMR) -->
-    <section class="wz" data-step="3" hidden>
-      <h2 class="wz-title"><span lang="ja">修理内容は？</span><span lang="pt">Qual serviço?</span></h2>
-      <p class="hint" style="margin:-6px 0 12px"><span lang="ja">複数選べます</span><span lang="pt">Pode escolher mais de um</span></p>
-      <div class="chips" id="services"></div>
-      <div class="msg err hidden" id="services-msg"><span lang="ja">1つ以上選んでください</span><span lang="pt">Escolha pelo menos um</span></div>
-      <div class="field" style="margin-top:14px">
-        <label for="problem"><span lang="ja">症状</span><span lang="pt">O que aconteceu?</span> <span class="hint">(<span lang="ja">任意</span><span lang="pt">opcional</span>)</span></label>
-        <textarea id="problem" rows="2" data-ph-ja="例: 落としてから画面がつかない" data-ph-pt="Ex.: Caiu e a tela não acende"></textarea>
-      </div>
-      <button type="button" class="btn btn-primary" data-next="4"><span lang="ja">次へ</span><span lang="pt">Próximo</span> ›</button>
-    </section>
-
-    <!-- 4. Dados e envio -->
-    <section class="wz" data-step="4" hidden>
-      <div class="wz-sum" id="wz-sum"></div>
-
-      <div class="field">
-        <label for="name"><span lang="ja">お名前</span><span lang="pt">Nome</span></label>
-        <input type="text" id="name" autocomplete="name" required>
-      </div>
-
-      <div class="row stack-sm">
-        <div class="field">
-          <label for="phone"><span lang="ja">電話番号</span><span lang="pt">Telefone</span></label>
-          <input type="tel" id="phone" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="09012345678" data-digits required>
-        </div>
-        <div class="field">
-          <label for="email"><span lang="ja">メール</span><span lang="pt">E-mail</span></label>
-          <input type="email" id="email" inputmode="email" autocomplete="email" required>
-          <div class="hint" id="email-suggest"></div>
-        </div>
-      </div>
-
-      <span class="label" style="margin-bottom:10px"><span lang="ja">返送先の住所</span><span lang="pt">Endereço para devolução</span></span>
-
-      <div class="field">
-        <label for="zip" class="sub"><span lang="ja">郵便番号</span><span lang="pt">CEP (〒)</span></label>
-        <div class="row">
-          <input type="tel" id="zip" inputmode="numeric" maxlength="8" autocomplete="postal-code" placeholder="4440302" required>
-          <button type="button" class="btn btn-ghost shrink" id="zip-btn"><span lang="ja">住所検索</span><span lang="pt">Buscar</span></button>
-        </div>
-        <div class="msg" id="zip-msg"></div>
-      </div>
-
-      <div class="row">
-        <div class="field" style="flex:0 0 38%">
-          <label for="pref" class="sub"><span lang="ja">都道府県</span><span lang="pt">Província</span></label>
-          <input type="text" id="pref" autocomplete="address-level1" data-ph-ja="愛知県" data-ph-pt="愛知県" required>
-        </div>
-        <div class="field">
-          <label for="city" class="sub"><span lang="ja">市区町村・町名</span><span lang="pt">Cidade e bairro</span></label>
-          <input type="text" id="city" autocomplete="address-level2" data-ph-ja="岡崎市○○町" data-ph-pt="岡崎市○○町" required>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="street" class="sub"><span lang="ja">番地・建物名・部屋番号</span><span lang="pt">Número, prédio e apto</span></label>
-        <input type="text" id="street" autocomplete="street-address" data-ph-ja="例: 4-33 クリスタルオアシス103号室" data-ph-pt="Ex.: 4-33 クリスタルオアシス103" required>
-        <div class="msg err hidden" id="street-msg"><span lang="ja">番地（例: 4-33）を入力してください</span><span lang="pt">Falta o número do endereço (番地), ex.: 4-33</span></div>
-      </div>
-
-      <div class="msg err hidden" id="form-msg"></div>
-      <div class="box box-warn hidden" id="fallback" style="margin-bottom:12px">
-        <span lang="ja">メールでも送れます:</span><span lang="pt">Você também pode mandar por e-mail:</span>
-        <a class="btn btn-gray" id="fallback-link" href="#" style="display:block;margin-top:8px">✉️ <span lang="ja">メールで送る</span><span lang="pt">Enviar por e-mail</span></a>
-      </div>
-
-      <button type="submit" class="btn btn-primary" id="submit-btn"><span lang="ja">依頼する</span><span lang="pt">Enviar pedido</span></button>
-      <p class="fine">
-        <span lang="ja">24時間以内にメールで発送方法をご案内します。<a href="guia.html">送り方・FAQ</a></span>
-        <span lang="pt">Respondemos em até 24 h com as instruções de envio. <a href="guia.html">Como enviar · FAQ</a></span>
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <span class="label"><span lang="ja">愛知県西尾市 · 全国から郵送OK</span><span lang="pt">Nishio-shi, Aichi · pelo correio de todo o Japão</span></span>
+      <h1><span lang="ja">修理 <em>&amp;</em> カスタム</span><span lang="pt">Conserto <em>&amp;</em> upgrade</span></h1>
+      <p>
+        <span lang="ja">コントローラーのドリフト修理、ホール効果・TMRスティック、背面パドル、PS5の液体金属メンテナンス、iPhoneの画面・バッテリー交換。送って、直して、追跡番号付きで返送します。</span>
+        <span lang="pt">Drift de controle, analógicos Hall Effect e TMR, back paddles, limpeza e metal líquido do PS5, tela e bateria de iPhone. Você envia, a gente conserta e devolve com rastreio.</span>
       </p>
-    </section>
-  </form>
-</main>
+      <div class="cta">
+        <a class="btn btn-primary" href="pedido.html"><span lang="ja">修理を依頼する</span><span lang="pt">Pedir conserto</span></a>
+        <a class="btn btn-wa" data-wa href="https://wa.me/819092067813" target="_blank" rel="noopener"><span lang="ja">WhatsAppで相談</span><span lang="pt">Falar no WhatsApp</span></a>
+      </div>
+    </div>
+    <div class="hero-pics" aria-hidden="true">
+      <img src="assets/img/obra-02-joker.jpg" alt="" width="817" height="1000">
+      <img src="assets/img/obra-04-edge.jpg" alt="" width="1000" height="939">
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="como">
+  <div class="sec-in">
+    <header>
+      <span class="label"><span lang="ja">郵送修理の流れ</span><span lang="pt">Como funciona pelo correio</span></span>
+      <h2 class="big"><span lang="ja">送るだけでOK</span><span lang="pt">É só enviar</span></h2>
+    </header>
+    <ol class="steps4">
+      <li><b><span lang="ja">フォームで依頼</span><span lang="pt">Faça o pedido</span></b>
+        <span><span lang="ja">機種と修理内容を選ぶだけ。目安料金がその場でわかります。</span><span lang="pt">Escolha o aparelho e o serviço. A estimativa aparece na hora.</span></span></li>
+      <li><b><span lang="ja">案内メールが届いたら発送</span><span lang="pt">Envie após nosso e-mail</span></b>
+        <span><span lang="ja">24時間以内に送り先と送り方をご案内します。</span><span lang="pt">Em até 24 h mandamos o endereço e como embalar.</span></span></li>
+      <li><b><span lang="ja">診断・お見積り・修理</span><span lang="pt">Diagnóstico e conserto</span></b>
+        <span><span lang="ja">到着後に診断して正式なお見積り。ご了承後に修理し、全項目をテストします。</span><span lang="pt">Avaliamos e mandamos o orçamento final. Só consertamos com sua aprovação, e testamos tudo.</span></span></li>
+      <li><b><span lang="ja">追跡番号付きで返送</span><span lang="pt">Devolução com rastreio</span></b>
+        <span><span lang="ja">ヤマト・日本郵便・佐川で返送し、追跡番号をお知らせします。</span><span lang="pt">Devolvemos por Yamato, Japan Post ou Sagawa, com o código de rastreio.</span></span></li>
+    </ol>
+    <p class="note"><span lang="ja">直接のお持ち込みもOK（西尾市）。WhatsAppで日時をご相談ください。</span><span lang="pt">Também dá para entregar pessoalmente em Nishio-shi: combine pelo WhatsApp.</span></p>
+  </div>
+</section>
+
+<section class="sec" id="servicos">
+  <div class="sec-in">
+    <header>
+      <span class="label"><span lang="ja">サービス・目安料金（税込）</span><span lang="pt">Serviços · preços a partir de</span></span>
+      <h2 class="big"><span lang="ja">できること</span><span lang="pt">O que fazemos</span></h2>
+      <p><span lang="ja">料金は目安です。診断後に確定し、ご了承いただいてから作業します。</span><span lang="pt">Valores de referência. O preço final vem depois do diagnóstico, e só fazemos com sua aprovação.</span></p>
+    </header>
+    <div class="svc-grid">
+      <article class="svc">
+        <h3><span lang="ja">コントローラー</span><span lang="pt">Controles</span><small>PS5 · PS4 · SWITCH · XBOX</small></h3>
+        <ul>
+          <li><span lang="ja">ドリフト修理（ホール効果・TMR）</span><span lang="pt">Drift: analógicos Hall Effect ou TMR</span><i data-preco="controle:drift"></i></li>
+          <li><span lang="ja">クリックボタン（ボタン＋トリガー）</span><span lang="pt">Botões click mouse (frontais e gatilhos)</span><i data-preco="controle:clique"></i></li>
+          <li><span lang="ja">背面パドル RISE4 増設</span><span lang="pt">Back paddles RISE4</span><i data-preco="controle:paddles-rise4-preto,controle:paddles-rise4-branco"></i></li>
+          <li><span lang="ja">バッテリー交換・大容量化</span><span lang="pt">Bateria nova ou de maior capacidade</span><i data-preco="controle:bateriac,controle:batmaior"></i></li>
+          <li><span lang="ja">クリーニング・キャリブレーション</span><span lang="pt">Limpeza e calibragem</span><i data-preco="controle:limpeza-2"></i></li>
+          <li><span lang="ja">ボタン・トリガー・充電端子の修理</span><span lang="pt">Botões, gatilhos e entrada de carga</span><i data-preco="controle:botoes,controle:gatilhos,controle:conectorc"></i></li>
+          <li><span lang="ja">シェル・ボタンのカスタム</span><span lang="pt">Carcaça e botões personalizados</span><i data-preco="controle:capa,controle:botoesc"></i></li>
+        </ul>
+        <a class="btn btn-ghost" href="pedido.html?tipo=controle"><span lang="ja">コントローラーの修理を依頼</span><span lang="pt">Pedir para controle</span></a>
+      </article>
+      <article class="svc">
+        <h3><span lang="ja">ゲーム機</span><span lang="pt">Consoles</span><small>PS5 · PS4 · XBOX</small></h3>
+        <ul>
+          <li><span lang="ja">PS5 内部クリーニング＋液体金属</span><span lang="pt">PS5: limpeza + troca do metal líquido</span><i data-preco="console:ps5-limpeza-metal-liquid"></i></li>
+          <li><span lang="ja">内部清掃・グリス交換（PS4など）</span><span lang="pt">Limpeza interna e pasta térmica (PS4 etc.)</span><i data-preco="console:limpeza"></i></li>
+          <li><span lang="ja">HDMIポート修理</span><span lang="pt">Porta HDMI</span><i data-preco="console:hdmi"></i></li>
+          <li><span lang="ja">ディスクドライブ・電源</span><span lang="pt">Leitor de disco e fonte</span><i data-preco="console:disco,console:energia"></i></li>
+          <li><span lang="ja">HDD・SSD交換</span><span lang="pt">Troca de HD / SSD</span><i data-preco="console:armazen"></i></li>
+        </ul>
+        <a class="btn btn-ghost" href="pedido.html?tipo=console"><span lang="ja">ゲーム機の修理を依頼</span><span lang="pt">Pedir para console</span></a>
+      </article>
+      <article class="svc">
+        <h3>iPhone<small><span lang="ja">画面・バッテリー</span><span lang="pt">TELA · BATERIA</span></small></h3>
+        <ul>
+          <li><span lang="ja">画面交換（下の4種類から）</span><span lang="pt">Troca de tela (4 tipos, veja abaixo)</span><i data-preco="iphone:tela"></i></li>
+          <li><span lang="ja">バッテリー交換</span><span lang="pt">Troca de bateria</span><i data-preco="iphone:bateria"></i></li>
+          <li><span lang="ja">背面ガラス交換</span><span lang="pt">Vidro traseiro</span><i data-preco="iphone:traseira"></i></li>
+          <li><span lang="ja">カメラ・Face ID・充電口</span><span lang="pt">Câmera, Face ID e conector</span><i data-preco="iphone:camera,iphone:faceid,iphone:conector"></i></li>
+          <li><span lang="ja">水没復旧</span><span lang="pt">Dano por água</span><i data-preco="iphone:agua"></i></li>
+        </ul>
+        <a class="btn btn-ghost" href="pedido.html?tipo=iphone"><span lang="ja">iPhoneの修理を依頼</span><span lang="pt">Pedir para iPhone</span></a>
+      </article>
+      <article class="svc">
+        <h3>PC<small><span lang="ja">メンテナンス</span><span lang="pt">MANUTENÇÃO</span></small></h3>
+        <ul>
+          <li><span lang="ja">内部クリーニング・配線整理</span><span lang="pt">Limpeza e organização interna</span><i><span lang="ja">相談</span><span lang="pt">consulte</span></i></li>
+          <li><span lang="ja">SSD増設・Windows 11インストール</span><span lang="pt">SSD e instalação do Windows 11</span><i><span lang="ja">相談</span><span lang="pt">consulte</span></i></li>
+          <li><span lang="ja">BIOS・ドライバー更新</span><span lang="pt">Atualização de BIOS e drivers</span><i><span lang="ja">相談</span><span lang="pt">consulte</span></i></li>
+        </ul>
+        <a class="btn btn-ghost" data-wa href="https://wa.me/819092067813" target="_blank" rel="noopener"><span lang="ja">WhatsAppで相談</span><span lang="pt">Consultar no WhatsApp</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="telas">
+  <div class="sec-in">
+    <header>
+      <span class="label">iPhone</span>
+      <h2 class="big"><span lang="ja">画面の種類</span><span lang="pt">Tipos de tela</span></h2>
+      <p><span lang="ja">画面の種類で、明るさ・色・耐久性が変わります。お見積り時にご説明します。</span><span lang="pt">O tipo de tela muda brilho, cores e durabilidade. Explicamos junto com o orçamento.</span></p>
+    </header>
+    <div class="tiers">
+      <article class="tier"><span class="tag"><span lang="ja">最上位</span><span lang="pt">Topo de linha</span></span><h3><span lang="ja">純正</span><span lang="pt">Original</span></h3>
+        <div class="meter" role="img" aria-label="5/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <p><span lang="ja">純正の有機EL（取り外し品・再生品）。色・明るさ・タッチ感は工場出荷時と同じです。</span><span lang="pt">OLED original (retirada ou refabricada). Cores, brilho e toque iguais aos de fábrica.</span></p></article>
+      <article class="tier pick"><span class="tag"><span lang="ja">おすすめ</span><span lang="pt">Recomendada</span></span><h3>Soft OLED</h3>
+        <div class="meter" role="img" aria-label="4/5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+        <p><span lang="ja">柔軟な有機ELパネル。純正に近い発色と黒の深さ。品質と価格のバランスが最も良い選択です。</span><span lang="pt">OLED flexível. Cores e pretos muito próximos do original: o melhor equilíbrio entre qualidade e preço.</span></p></article>
+      <article class="tier"><span class="tag"><span lang="ja">中間</span><span lang="pt">Intermediária</span></span><h3>Hard OLED</h3>
+        <div class="meter" role="img" aria-label="3/5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+        <p><span lang="ja">硬いガラス基板の有機EL。画質は良好ですが、少し厚く割れやすいです。</span><span lang="pt">OLED rígido. Boa imagem, mas um pouco mais grosso e mais frágil.</span></p></article>
+      <article class="tier"><span class="tag"><span lang="ja">お手頃</span><span lang="pt">Econômica</span></span><h3>Incell LCD</h3>
+        <div class="meter" role="img" aria-label="1/5"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        <p><span lang="ja">液晶パネル。黒がやや灰色っぽく、縁が少し太くなります。</span><span lang="pt">LCD. Pretos acinzentados e bordas um pouco mais grossas.</span></p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="trabalhos">
+  <div class="sec-in">
+    <header>
+      <span class="label"><span lang="ja">実績</span><span lang="pt">Trabalhos recentes</span></span>
+      <h2 class="big"><span lang="ja">最近の作業</span><span lang="pt">Feito aqui</span></h2>
+      <p><span lang="ja">もっと見る：Instagram <a href="https://www.instagram.com/anovammtech/" target="_blank" rel="noopener">@anovammtech</a></span><span lang="pt">Veja mais no Instagram <a href="https://www.instagram.com/anovammtech/" target="_blank" rel="noopener">@anovammtech</a></span></p>
+    </header>
+    <div class="gal">
+      <figure><img src="assets/img/obra-01-controles.jpg" alt="DualSense 5台" loading="lazy" width="800" height="1000"><figcaption><b><span lang="ja">DualSense 5台</span><span lang="pt">5 DualSense</span></b><span lang="ja">ホール効果スティックに交換</span><span lang="pt">Troca por analógicos Hall Effect</span></figcaption></figure>
+      <figure><img src="assets/img/obra-02-joker.jpg" alt="Joker" loading="lazy" width="817" height="1000"><figcaption><b>Custom Joker</b><span lang="ja">シェル・ボタン・スティック</span><span lang="pt">Carcaça, botões e analógicos</span></figcaption></figure>
+      <figure><img src="assets/img/obra-03-vermelho.jpg" alt="" loading="lazy" width="943" height="1000"><figcaption><b><span lang="ja">レッドカスタム</span><span lang="pt">Custom vermelho</span></b><span lang="ja">シェル交換</span><span lang="pt">Carcaça personalizada</span></figcaption></figure>
+      <figure><img src="assets/img/obra-04-edge.jpg" alt="DualSense Edge" loading="lazy" width="1000" height="939"><figcaption><b>DualSense Edge</b><span lang="ja">仕上げ・テスト済み</span><span lang="pt">Finalizado e testado</span></figcaption></figure>
+      <figure><img src="assets/img/obra-05-bateria.jpg" alt="" loading="lazy" width="800" height="1000"><figcaption><b><span lang="ja">内部作業</span><span lang="pt">Por dentro</span></b><span lang="ja">バッテリー・スティック交換</span><span lang="pt">Bateria e analógicos</span></figcaption></figure>
+      <figure><img src="assets/img/obra-06-tmr.jpg" alt="TMR" loading="lazy" width="800" height="1000"><figcaption><b><span lang="ja">TMRスティック</span><span lang="pt">Analógico TMR</span></b><span lang="ja">交換後</span><span lang="pt">Depois da troca</span></figcaption></figure>
+      <figure><img src="assets/img/obra-07-metal.jpg" alt="PS5" loading="lazy" width="800" height="1000"><figcaption><b>PS5</b><span lang="ja">液体金属の塗り替え</span><span lang="pt">Troca do metal líquido</span></figcaption></figure>
+      <figure><img src="assets/img/obra-08-cooler.jpg" alt="PS5" loading="lazy" width="1000" height="750"><figcaption><b>PS5</b><span lang="ja">ファン・内部クリーニング</span><span lang="pt">Limpeza da ventoinha</span></figcaption></figure>
+      <figure><img src="assets/img/obra-09-pc.jpg" alt="PC" loading="lazy" width="910" height="1000"><figcaption><b>PC</b><span lang="ja">メンテナンス・SSD増設</span><span lang="pt">Manutenção e SSD</span></figcaption></figure>
+      <figure><img src="assets/img/obra-10-iphone.jpg" alt="iPhone" loading="lazy" width="800" height="1000"><figcaption><b>iPhone</b><span lang="ja">バッテリー交換</span><span lang="pt">Troca de bateria</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="confianca">
+  <div class="sec-in">
+    <header>
+      <span class="label"><span lang="ja">安心して任せられる理由</span><span lang="pt">Por que confiar</span></span>
+      <h2 class="big"><span lang="ja">約束</span><span lang="pt">Nosso compromisso</span></h2>
+    </header>
+    <div class="trust">
+      <div><b><span lang="ja">修理前にお見積り</span><span lang="pt">Orçamento antes</span></b><span><span lang="ja">ご了承いただくまで作業しません。</span><span lang="pt">Nada é feito sem a sua aprovação.</span></span></div>
+      <div><b><span lang="ja">全項目テスト・点検報告書</span><span lang="pt">Teste completo e laudo</span></b><span><span lang="ja">スティック・ボタン・充電などを確認し、結果をお渡しします。</span><span lang="pt">Testamos analógicos, botões, carga e mais, e mandamos o resultado.</span></span></div>
+      <div><b><span lang="ja">保証付き</span><span lang="pt">Com garantia</span></b><span><span lang="ja">保証期間は修理内容ごとにお見積りでご案内します。</span><span lang="pt">O prazo de garantia de cada serviço vem no orçamento.</span></span></div>
+      <div><b><span lang="ja">日本語・ポルトガル語OK</span><span lang="pt">Japonês e português</span></b><span><span lang="ja">WhatsApp・Messenger・メールで相談できます。</span><span lang="pt">Atendimento por WhatsApp, Messenger e e-mail.</span></span></div>
+    </div>
+    <p class="note"><a href="guia.html#termos"><span lang="ja">保証・ご利用条件を読む</span><span lang="pt">Ler garantia e termo de serviço</span></a></p>
+  </div>
+</section>
+
+<section class="sec" id="contato">
+  <div class="sec-in">
+    <header>
+      <span class="label"><span lang="ja">お問い合わせ</span><span lang="pt">Contato</span></span>
+      <h2 class="big"><span lang="ja">お気軽にどうぞ</span><span lang="pt">Fale com a gente</span></h2>
+    </header>
+    <div class="contact">
+      <div><span class="label">WhatsApp</span><span class="val" id="c-wa">090-9206-7813</span>
+        <a class="btn btn-wa" data-wa href="https://wa.me/819092067813" target="_blank" rel="noopener"><span lang="ja">チャットを開く</span><span lang="pt">Abrir conversa</span></a></div>
+      <div><span class="label">Instagram · Facebook</span><span class="val">@anovammtech</span>
+        <a class="btn btn-gray" href="https://www.instagram.com/anovammtech/" target="_blank" rel="noopener">Instagram</a></div>
+      <div><span class="label"><span lang="ja">メール</span><span lang="pt">E-mail</span></span><span class="val" id="c-mail">anovammtech@gmail.com</span>
+        <button class="btn btn-gray" type="button" data-copy="anovammtech@gmail.com" data-sel="c-mail"><span lang="ja">コピー</span><span lang="pt">Copiar</span></button></div>
+      <div><span class="label"><span lang="ja">所在地</span><span lang="pt">Local</span></span><span class="val"><span lang="ja">愛知県西尾市</span><span lang="pt">Nishio-shi, Aichi</span></span>
+        <span class="hint"><span lang="ja">送り先は依頼後の案内メールでお知らせします。</span><span lang="pt">O endereço de envio vai no e-mail depois do pedido.</span></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="sticky-cta">
+  <a class="btn btn-primary" href="pedido.html"><span lang="ja">修理を依頼</span><span lang="pt">Pedir conserto</span></a>
+  <a class="btn btn-wa" data-wa href="https://wa.me/819092067813" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<footer>
+  <span>© <span id="ano">2026</span> Anova MM Tech · <span lang="ja">愛知県西尾市</span><span lang="pt">Nishio-shi, Aichi</span></span>
+  <span><a href="guia.html"><span lang="ja">送り方・FAQ</span><span lang="pt">Como enviar · FAQ</span></a> · <a href="guia.html#termos"><span lang="ja">保証・ご利用条件</span><span lang="pt">Garantia e termos</span></a></span>
+</footer>
 
 <script src="assets/config.js"></script>
-<script src="assets/form.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>修理依頼 | Anova MM Tech</title>
+  <meta name="description" content="Anova MM Tech：iPhone・ゲーム機・コントローラーの修理依頼フォーム — Pedido de conserto de iPhone, consoles e controles.">
+  <meta name="theme-color" content="#0b1730">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    // Idioma: escolha salva > idioma do celular (português -> pt, resto -> japonês)
+    (function () {
+      var l = null;
+      try { l = localStorage.getItem("yuso-shuri-lang"); } catch (_) {}
+      if (!l) l = /^pt/i.test(navigator.language || "") ? "pt" : "ja";
+      document.documentElement.dataset.lang = document.documentElement.lang = l;
+    })();
+  </script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="index.html" aria-label="Anova MM Tech"><b>ANOVA</b><span>MM TECH</span></a>
+    <nav class="menu" aria-label="Menu">
+      <a href="index.html#servicos"><span lang="ja">サービス</span><span lang="pt">Serviços</span></a>
+      <a href="guia.html"><span lang="ja">送り方・FAQ</span><span lang="pt">Como enviar</span></a>
+      <a href="pedido.html" aria-current="page"><span lang="ja">修理を依頼</span><span lang="pt">Pedir conserto</span></a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="言語 / Idioma">
+      <button type="button" data-set-lang="ja">日本語</button>
+      <button type="button" data-set-lang="pt">Português</button>
+    </div>
+  </div>
+</header>
+
+<header class="top slim">
+  <div class="brand"><span lang="ja">郵送修理 · 4ステップ</span><span lang="pt">Conserto pelo correio · 4 passos</span></div>
+  <h1><span lang="ja">修理のご依頼</span><span lang="pt">Pedir conserto</span></h1>
+</header>
+
+<main class="wrap">
+  <form id="repairForm" class="card lift" novalidate>
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+    <div class="wz-head">
+      <button type="button" class="wz-back" id="wz-back" hidden>‹ <span lang="ja">戻る</span><span lang="pt">Voltar</span></button>
+      <div class="wz-dots" id="wz-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="box box-info hidden" id="estimate" style="margin-bottom:14px">
+      <div class="estimate">
+        <span><span lang="ja">目安料金</span><span lang="pt">Estimativa</span></span>
+        <strong id="estimate-value"></strong>
+      </div>
+    </div>
+
+    <!-- 1. Aparelho -->
+    <section class="wz" data-step="1">
+      <h2 class="wz-title"><span lang="ja">修理するものは？</span><span lang="pt">O que vai consertar?</span></h2>
+      <div class="seg seg-big" id="tipo">
+        <button type="button" data-tipo="controle"><span class="ico">🕹️</span><span lang="ja">コントローラー</span><span lang="pt">Controle</span></button>
+        <button type="button" data-tipo="console"><span class="ico">🎮</span><span lang="ja">ゲーム機</span><span lang="pt">Console</span></button>
+        <button type="button" data-tipo="iphone"><span class="ico">📱</span>iPhone</button>
+      </div>
+      <div class="msg err hidden" id="tipo-msg"><span lang="ja">選んでください</span><span lang="pt">Escolha uma opção</span></div>
+      <p class="fine"><span lang="ja">PCやその他の機器は <a data-wa href="https://wa.me/819092067813" target="_blank" rel="noopener">WhatsApp</a> でご相談ください。</span><span lang="pt">PC e outros aparelhos: fale no <a data-wa href="https://wa.me/819092067813" target="_blank" rel="noopener">WhatsApp</a>.</span></p>
+    </section>
+
+    <!-- 2. Modelo -->
+    <section class="wz" data-step="2" hidden>
+      <h2 class="wz-title"><span lang="ja">機種は？</span><span lang="pt">Qual é o modelo?</span></h2>
+      <input type="hidden" id="model">
+      <div id="models"></div>
+      <div class="field hidden" id="other-model-wrap" style="margin-top:12px">
+        <input type="text" id="other-model" data-ph-ja="機種名を入力" data-ph-pt="Digite o modelo">
+        <button type="button" class="btn btn-primary" data-next="3" style="margin-top:10px"><span lang="ja">次へ</span><span lang="pt">Próximo</span> ›</button>
+      </div>
+      <div class="msg err hidden" id="model-msg"><span lang="ja">機種を選んでください</span><span lang="pt">Escolha o modelo</span></div>
+    </section>
+
+    <!-- 3. Serviço -->
+    <section class="wz" data-step="3" hidden>
+      <h2 class="wz-title"><span lang="ja">修理内容は？</span><span lang="pt">Qual serviço?</span></h2>
+      <p class="hint" style="margin:-6px 0 12px"><span lang="ja">複数選べます</span><span lang="pt">Pode escolher mais de um</span></p>
+      <div class="chips" id="services"></div>
+      <div class="msg err hidden" id="services-msg"><span lang="ja">1つ以上選んでください</span><span lang="pt">Escolha pelo menos um</span></div>
+      <div class="field" style="margin-top:14px">
+        <label for="problem"><span lang="ja">症状</span><span lang="pt">O que aconteceu?</span> <span class="hint">(<span lang="ja">任意</span><span lang="pt">opcional</span>)</span></label>
+        <textarea id="problem" rows="2" data-ph-ja="例: 左スティックが勝手に動く" data-ph-pt="Ex.: O analógico esquerdo anda sozinho"></textarea>
+      </div>
+      <button type="button" class="btn btn-primary" data-next="4"><span lang="ja">次へ</span><span lang="pt">Próximo</span> ›</button>
+    </section>
+
+    <!-- 4. Dados e envio -->
+    <section class="wz" data-step="4" hidden>
+      <div class="wz-sum" id="wz-sum"></div>
+
+      <div class="field">
+        <label for="name"><span lang="ja">お名前</span><span lang="pt">Nome</span></label>
+        <input type="text" id="name" autocomplete="name" required>
+      </div>
+
+      <div class="row stack-sm">
+        <div class="field">
+          <label for="phone"><span lang="ja">電話番号</span><span lang="pt">Telefone</span></label>
+          <input type="tel" id="phone" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="09012345678" data-digits required>
+        </div>
+        <div class="field">
+          <label for="email"><span lang="ja">メール</span><span lang="pt">E-mail</span></label>
+          <input type="email" id="email" inputmode="email" autocomplete="email" required>
+          <div class="hint" id="email-suggest"></div>
+        </div>
+      </div>
+
+      <span class="label-b"><span lang="ja">返送先の住所</span><span lang="pt">Endereço para devolução</span></span>
+
+      <div class="field">
+        <label for="zip" class="sub"><span lang="ja">郵便番号</span><span lang="pt">CEP (〒)</span></label>
+        <div class="row">
+          <input type="tel" id="zip" inputmode="numeric" maxlength="8" autocomplete="postal-code" placeholder="4440302" required>
+          <button type="button" class="btn btn-ghost shrink" id="zip-btn"><span lang="ja">住所検索</span><span lang="pt">Buscar</span></button>
+        </div>
+        <div class="msg" id="zip-msg"></div>
+      </div>
+
+      <div class="row">
+        <div class="field" style="flex:0 0 38%">
+          <label for="pref" class="sub"><span lang="ja">都道府県</span><span lang="pt">Província</span></label>
+          <input type="text" id="pref" autocomplete="address-level1" data-ph-ja="愛知県" data-ph-pt="愛知県" required>
+        </div>
+        <div class="field">
+          <label for="city" class="sub"><span lang="ja">市区町村・町名</span><span lang="pt">Cidade e bairro</span></label>
+          <input type="text" id="city" autocomplete="address-level2" data-ph-ja="西尾市○○町" data-ph-pt="西尾市○○町" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="street" class="sub"><span lang="ja">番地・建物名・部屋番号</span><span lang="pt">Número, prédio e apto</span></label>
+        <input type="text" id="street" autocomplete="street-address" data-ph-ja="例: 4-33 ○○マンション103号室" data-ph-pt="Ex.: 4-33 ○○マンション103" required>
+        <div class="msg err hidden" id="street-msg"><span lang="ja">番地（例: 4-33）を入力してください</span><span lang="pt">Falta o número do endereço (番地), ex.: 4-33</span></div>
+      </div>
+
+      <div class="msg err hidden" id="form-msg"></div>
+      <div class="box box-warn hidden" id="fallback" style="margin-bottom:12px">
+        <span lang="ja">メールでも送れます:</span><span lang="pt">Você também pode mandar por e-mail:</span>
+        <a class="btn btn-gray" id="fallback-link" href="#" style="display:flex;margin-top:8px">✉️ <span lang="ja">メールで送る</span><span lang="pt">Enviar por e-mail</span></a>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="submit-btn"><span lang="ja">依頼する</span><span lang="pt">Enviar pedido</span></button>
+      <p class="fine">
+        <span lang="ja">24時間以内にメールで発送方法をご案内します。<a href="guia.html">送り方・FAQ</a> · <a href="guia.html#termos">ご利用条件</a></span>
+        <span lang="pt">Respondemos em até 24 h com as instruções de envio. <a href="guia.html">Como enviar · FAQ</a> · <a href="guia.html#termos">Termo de serviço</a></span>
+      </p>
+    </section>
+  </form>
+</main>
+
+<footer><span>© Anova MM Tech · <span lang="ja">愛知県西尾市</span><span lang="pt">Nishio-shi, Aichi</span></span></footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/form.js"></script>
+</body>
+</html>

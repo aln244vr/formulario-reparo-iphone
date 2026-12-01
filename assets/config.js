@@ -13,6 +13,9 @@ window.LOJA = {
   // O endereço também pode ir só no e-mail de resposta.
   enderecoEnvio: "",
   garantia: "", // Ex.: "修理後90日間 (90 dias após o reparo)"
+  // Contatos usados nos botões do site (vitrine, guia, confirmação)
+  whatsapp: "090-9206-7813",
+  instagram: "anovammtech",
 };
 
 /*

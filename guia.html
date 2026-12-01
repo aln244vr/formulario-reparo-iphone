@@ -1,127 +1,132 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="ja" data-lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>送り方・FAQ | Anova MM Tech</title>
-  <meta name="description" content="Anova MM Tech：iPhone・ゲーム機・コントローラー修理の送り方とよくある質問 — Como enviar e perguntas frequentes.">
-  <meta name="theme-color" content="#1e3a8a">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Anova MM Tech：郵送修理の送り方、料金表、よくある質問、保証・ご利用条件 — Como enviar, preços, perguntas frequentes e termo de serviço.">
+  <meta name="theme-color" content="#0b1730">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
+  <script>
+    (function () {
+      var l = null;
+      try { l = localStorage.getItem("yuso-shuri-lang"); } catch (_) {}
+      if (!l) l = /^pt/i.test(navigator.language || "") ? "pt" : "ja";
+      document.documentElement.dataset.lang = document.documentElement.lang = l;
+    })();
+  </script>
 </head>
 <body>
 
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="index.html" aria-label="Anova MM Tech"><b>ANOVA</b><span>MM TECH</span></a>
+    <nav class="menu" aria-label="Menu">
+      <a href="index.html#servicos"><span lang="ja">サービス</span><span lang="pt">Serviços</span></a>
+      <a href="guia.html" aria-current="page"><span lang="ja">送り方・FAQ</span><span lang="pt">Como enviar</span></a>
+      <a href="pedido.html"><span lang="ja">修理を依頼</span><span lang="pt">Pedir conserto</span></a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="言語 / Idioma">
+      <button type="button" data-set-lang="ja">日本語</button>
+      <button type="button" data-set-lang="pt">Português</button>
+    </div>
+  </div>
+</header>
+
 <header class="top">
-  <div class="brand">ANOVA MM TECH · 郵送修理</div>
-  <h1>送り方ガイド・よくある質問</h1>
-  <p>Como enviar seu iPhone e perguntas frequentes</p>
+  <div class="brand"><span lang="ja">郵送修理ガイド</span><span lang="pt">Guia do conserto pelo correio</span></div>
+  <h1><span lang="ja">送り方・FAQ</span><span lang="pt">Como enviar · FAQ</span></h1>
   <nav class="nav">
-    <a href="index.html">📝 修理を依頼 · Pedir reparo</a>
-    <a href="#faq">❓ FAQ</a>
+    <a href="#envio"><span lang="ja">送り方</span><span lang="pt">Como enviar</span></a>
+    <a href="#precos"><span lang="ja">料金表</span><span lang="pt">Preços</span></a>
+    <a href="#faq">FAQ</a>
+    <a href="#termos"><span lang="ja">保証・条件</span><span lang="pt">Garantia e termos</span></a>
   </nav>
 </header>
 
 <main class="wrap">
 
-  <section class="card lift">
-    <h2>📦 送り方 <small>· Como enviar</small></h2>
+  <section class="card lift" id="envio">
+    <h2><span lang="ja">送り方</span><span lang="pt">Como enviar</span></h2>
     <ol class="guide">
-      <li>
-        <b>フォームを送信 · Envie o formulário</b>
-        <span>案内メールが届くまで発送しないでください。<br>Não envie o iPhone antes de receber nosso e-mail.</span>
-      </li>
-      <li>
-        <b>バックアップ · Faça backup</b>
-        <span>設定 › [お名前] › iCloud › iCloudバックアップ › 今すぐバックアップ<br>
-        Ajustes › [seu nome] › iCloud › Backup do iCloud › Fazer backup agora</span>
-      </li>
-      <li>
-        <b>外す物 · O que tirar</b>
-        <span>ケース、SIMカード、ストラップ、充電器などの付属品は同封しないでください。<br>
-        Tire capinha e chip. Não mande carregador, cabo nem acessórios.</span>
-      </li>
-      <li>
-        <b>梱包 · Embalagem</b>
-        <span>プチプチ（緩衝材）で包み、箱の中で動かないようにしてください。<br>
-        Enrole em plástico-bolha e use uma caixa onde o iPhone não fique solto.</span>
-      </li>
-      <li>
-        <b>依頼メモを同封 · Coloque um bilhete</b>
-        <span>お名前・電話番号・修理内容を書いた紙を入れてください。<br>
-        Coloque um papel com nome, telefone e o reparo pedido.</span>
-      </li>
-      <li>
-        <b>追跡できる方法で発送 · Envie com rastreio</b>
-        <span>追跡番号のある方法で、案内メールの住所へ送ってください。<br>
-        Use um serviço com número de rastreio, para o endereço do nosso e-mail.</span>
-      </li>
+      <li><b><span lang="ja">フォームで依頼して、案内メールを待つ</span><span lang="pt">Faça o pedido e espere nosso e-mail</span></b>
+        <span><span lang="ja">送り先の住所は案内メールでお知らせします。届く前に発送しないでください。</span><span lang="pt">O endereço de envio vai no e-mail. Não envie antes de recebê-lo.</span></span></li>
+      <li><b><span lang="ja">iPhone：バックアップ</span><span lang="pt">iPhone: faça backup</span></b>
+        <span><span lang="ja">設定 › [お名前] › iCloud › iCloudバックアップ › 今すぐバックアップ。ケースとSIMは外してください。</span><span lang="pt">Ajustes › [seu nome] › iCloud › Backup do iCloud › Fazer backup agora. Tire a capinha e o chip.</span></span></li>
+      <li><b><span lang="ja">コントローラー：本体だけ</span><span lang="pt">Controle: só o controle</span></b>
+        <span><span lang="ja">ケーブル・充電台・ケースは不要です（カスタムで使うパーツがある場合は同封してください）。</span><span lang="pt">Não precisa de cabo, base nem estojo (se tiver peças para a customização, mande junto).</span></span></li>
+      <li><b><span lang="ja">ゲーム機：ディスクを抜く</span><span lang="pt">Console: tire o disco</span></b>
+        <span><span lang="ja">ディスクを取り出し、本体だけをお送りください。電源ケーブル・HDMIケーブルは不要です。</span><span lang="pt">Tire o disco e mande só o console. Não precisa de cabo de força nem HDMI.</span></span></li>
+      <li><b><span lang="ja">梱包</span><span lang="pt">Embalagem</span></b>
+        <span><span lang="ja">プチプチで包み、箱の中で動かないようにしてください。お名前・電話番号・依頼内容を書いたメモを同封してください。</span><span lang="pt">Enrole em plástico-bolha, numa caixa onde não fique solto, com um bilhete com nome, telefone e o serviço pedido.</span></span></li>
+      <li><b><span lang="ja">追跡できる方法で発送</span><span lang="pt">Envie com rastreio</span></b>
+        <span><span lang="ja">ヤマト運輸・日本郵便（ゆうパック・レターパック）・佐川急便など、追跡番号がある方法でお送りください。</span><span lang="pt">Use Yamato, Japan Post (Yu-Pack, Letter Pack) ou Sagawa, sempre com número de rastreio.</span></span></li>
+      <li><b><span lang="ja">修理後は追跡番号付きで返送</span><span lang="pt">Devolvemos com rastreio</span></b>
+        <span><span lang="ja">発送したら追跡番号をお知らせします。直接のお受け取り（西尾市）もご相談ください。</span><span lang="pt">Avisamos o código de rastreio. Para retirar pessoalmente em Nishio-shi, combine com a gente.</span></span></li>
     </ol>
     <div class="box box-info hidden" id="addr-box" style="margin-top:12px"></div>
   </section>
 
   <section class="card hidden" id="precos">
-    <h2>💴 料金表 <small>· Tabela de preços</small></h2>
+    <h2><span lang="ja">料金表</span><span lang="pt">Tabela de preços</span></h2>
     <div id="price-tables"></div>
-    <p class="hint">税込・目安です。診断後に確定します。「—」はお見積り。<br>Valores com impostos, estimados; confirmados após diagnóstico. "—" = sob orçamento.</p>
+    <p class="hint"><span lang="ja">税込・目安です。診断後に確定します。「—」はお見積り。</span><span lang="pt">Valores com impostos, estimados; confirmados após o diagnóstico. "—" = sob orçamento.</span></p>
   </section>
 
   <section class="card" id="faq">
-    <h2>❓ よくある質問 <small>· Perguntas frequentes</small></h2>
-
-    <details>
-      <summary>データは消えますか？ · Vou perder meus dados?</summary>
-      <p>画面やバッテリー交換では通常データは消えませんが、念のため必ずバックアップをお願いします。<br>
-      Troca de tela ou bateria normalmente não apaga nada, mas faça backup sempre, por segurança.</p>
-    </details>
-
-    <details>
-      <summary>パスコードは必要ですか？ · Preciso informar a senha?</summary>
-      <p>修理後の動作確認に必要な場合は、メールで別途ご連絡します。フォームにはパスコードを書かないでください。<br>
-      Se precisarmos para testar o aparelho, pedimos por e-mail. Não escreva a senha no formulário.</p>
-    </details>
-
-    <details>
-      <summary>「iPhoneを探す」はオフにしますか？ · Preciso desligar o "Buscar iPhone"?</summary>
-      <p>修理内容によってはオフをお願いすることがあります。案内メールでお知らせします。<br>
-      Depende do reparo. Se for necessário, avisamos no e-mail de instruções.</p>
-    </details>
-
-    <details>
-      <summary>どのくらいで戻ってきますか？ · Quanto tempo demora?</summary>
-      <p>修理内容と部品の在庫によって変わります。到着後、診断してからメールで目安をお知らせします。<br>
-      Depende do reparo e das peças. Depois que o iPhone chegar e for avaliado, avisamos o prazo por e-mail.</p>
-    </details>
-
-    <details>
-      <summary>料金はいつ決まりますか？ · Quando sei o preço final?</summary>
-      <p>診断後に正式なお見積りをお送りします。ご了承いただいてから修理します。<br>
-      Depois do diagnóstico mandamos o orçamento final. Só fazemos o reparo depois que você aprovar.</p>
-    </details>
-
-    <details>
-      <summary>「不明な部品」と表示されますか？ · Vai aparecer "Peça desconhecida"?</summary>
-      <p>Apple純正以外の部品を使った場合、設定に「不明な部品」と表示されることがあります。動作には通常影響しません。部品の種類はお見積り時にご説明します。<br>
-      Com peças que não são originais da Apple, o iPhone pode mostrar "Peça desconhecida" nos Ajustes. Normalmente isso não afeta o funcionamento. Explicamos o tipo de peça junto com o orçamento.</p>
-    </details>
-
-    <details>
-      <summary>保証はありますか？ · Tem garantia?</summary>
-      <p id="garantia">保証内容は案内メールでお知らせします。<br>Informamos a garantia no e-mail de instruções.</p>
-    </details>
-
-    <details>
-      <summary>水没した iPhone も送れますか？ · Posso mandar iPhone que molhou?</summary>
-      <p>はい。電源を入れたり充電したりせず、できるだけ早くご依頼ください。<br>
-      Sim. Não tente ligar nem carregar, e peça o reparo o quanto antes.</p>
-    </details>
+    <h2>FAQ <small><span lang="ja">よくある質問</span><span lang="pt">Perguntas frequentes</span></small></h2>
+    <details><summary><span lang="ja">ホール効果とTMR、どちらがいいですか？</span><span lang="pt">Hall Effect ou TMR: qual escolher?</span></summary>
+      <p><span lang="ja">どちらも磁気センサーで、普通のスティックのような摩耗によるドリフトが起きにくいです。TMRはより高精度で消費電力が少なく、バッテリーが長持ちしやすいです。</span><span lang="pt">Os dois usam sensor magnético e não sofrem o desgaste que causa drift no analógico comum. O TMR é mais preciso e gasta menos bateria.</span></p></details>
+    <details><summary><span lang="ja">PS5のクリーニングはいつ必要ですか？</span><span lang="pt">Quando limpar o PS5?</span></summary>
+      <p><span lang="ja">ファンの音が大きい、熱くなる、突然電源が切れる場合はお早めに。内部清掃と液体金属の塗り替えで温度が下がります。</span><span lang="pt">Se a ventoinha está barulhenta, o console esquenta ou desliga sozinho. A limpeza com troca do metal líquido baixa a temperatura.</span></p></details>
+    <details><summary><span lang="ja">データは消えますか？</span><span lang="pt">Vou perder meus dados?</span></summary>
+      <p><span lang="ja">画面やバッテリー交換では通常データは消えませんが、念のため必ずバックアップをお願いします。</span><span lang="pt">Troca de tela ou bateria normalmente não apaga nada, mas faça backup sempre, por segurança.</span></p></details>
+    <details><summary><span lang="ja">パスコードは必要ですか？</span><span lang="pt">Preciso informar a senha?</span></summary>
+      <p><span lang="ja">動作確認に必要な場合はメールで別途ご連絡します。フォームにはパスコードを書かないでください。</span><span lang="pt">Se precisarmos para testar, pedimos por e-mail. Não escreva a senha no formulário.</span></p></details>
+    <details><summary><span lang="ja">料金はいつ決まりますか？</span><span lang="pt">Quando sei o preço final?</span></summary>
+      <p><span lang="ja">到着後に診断し、正式なお見積りをお送りします。ご了承いただいてから修理します。</span><span lang="pt">Depois do diagnóstico mandamos o orçamento final. Só consertamos depois que você aprovar.</span></p></details>
+    <details><summary><span lang="ja">どのくらいで戻ってきますか？</span><span lang="pt">Quanto tempo demora?</span></summary>
+      <p><span lang="ja">修理内容と部品の在庫によって変わります。診断後にメールで目安をお知らせします。</span><span lang="pt">Depende do serviço e das peças. Depois do diagnóstico avisamos o prazo por e-mail.</span></p></details>
+    <details><summary><span lang="ja">「不明な部品」と表示されますか？（iPhone）</span><span lang="pt">Vai aparecer "Peça desconhecida"? (iPhone)</span></summary>
+      <p><span lang="ja">Apple純正以外の部品では、設定に「不明な部品」と表示されることがあります。通常、動作には影響しません。部品の種類はお見積り時にご説明します。</span><span lang="pt">Com peças não originais, o iPhone pode mostrar "Peça desconhecida" nos Ajustes. Normalmente não afeta o funcionamento. Explicamos o tipo de peça no orçamento.</span></p></details>
+    <details><summary><span lang="ja">水没したiPhoneも送れますか？</span><span lang="pt">Posso mandar iPhone que molhou?</span></summary>
+      <p><span lang="ja">はい。電源を入れたり充電したりせず、できるだけ早くご依頼ください。</span><span lang="pt">Sim. Não tente ligar nem carregar, e peça o conserto o quanto antes.</span></p></details>
   </section>
 
-  <a href="index.html" class="btn btn-primary" style="display:block">修理を依頼する · Pedir reparo</a>
+  <section class="card" id="termos">
+    <h2><span lang="ja">保証・ご利用条件</span><span lang="pt">Garantia e termo de serviço</span></h2>
+    <ol class="terms" lang="ja">
+      <li><b>保証：</b>交換した部品と作業内容について、お見積りでご案内する期間（お渡し日から）保証します。落下・衝撃・水濡れ・誤った使い方、修理後に第三者が分解・改造した場合は対象外です。</li>
+      <li>修理していない箇所の故障は保証の対象外です。</li>
+      <li><b>データ：</b>お預けいただく前に必ずバックアップをお取りください。データ・写真・アカウントの消失について、当店は責任を負いかねます。</li>
+      <li><b>部品：</b>純正品か互換品かはお見積りでご説明します。iPhoneで純正以外の部品を使うと「不明な部品」と表示されることがありますが、通常、動作には影響しません。</li>
+      <li>お見積りにご了承いただいてから作業します。修理中に別の故障が見つかった場合は、作業を進める前にご連絡します。</li>
+      <li><b>郵送：</b>しっかり梱包してお送りください。往復の送料はお見積り時にご案内します。</li>
+      <li>修理完了のご連絡から90日以内にお受け取りまたはご連絡がない場合、費用に充てるため処分または売却することがあります。</li>
+    </ol>
+    <ol class="terms" lang="pt">
+      <li><b>Garantia:</b> cobre a peça trocada e o serviço feito, pelo prazo indicado no orçamento, a partir da entrega. Não cobre queda, pancada, contato com líquido, mau uso, nem aparelho aberto ou mexido por terceiros depois do serviço.</li>
+      <li>Partes que não foram mexidas no serviço não entram na garantia.</li>
+      <li><b>Dados:</b> faça backup antes de deixar o aparelho. A loja não se responsabiliza por perda de dados, fotos ou contas.</li>
+      <li><b>Peças:</b> o orçamento informa se a peça é original ou compatível. Em iPhone, peça não original pode mostrar o aviso de "peça desconhecida", sem afetar o funcionamento.</li>
+      <li>O serviço só começa depois da sua aprovação do orçamento. Se aparecer outro defeito durante o reparo, avisamos antes de continuar.</li>
+      <li><b>Envio pelo correio:</b> embale bem o aparelho. O frete de ida e volta é combinado no orçamento.</li>
+      <li>Aparelho pronto e não retirado em até 90 dias após o aviso, sem resposta do cliente, poderá ser descartado ou vendido para cobrir os custos.</li>
+    </ol>
+  </section>
+
+  <a href="pedido.html" class="btn btn-primary"><span lang="ja">修理を依頼する</span><span lang="pt">Pedir conserto</span></a>
 </main>
 
-<footer>© Anova MM Tech</footer>
+<footer>
+  <span>© Anova MM Tech · <span lang="ja">愛知県西尾市</span><span lang="pt">Nishio-shi, Aichi</span></span>
+  <span><a data-wa href="https://wa.me/819092067813" target="_blank" rel="noopener">WhatsApp 090-9206-7813</a> · <a href="https://www.instagram.com/anovammtech/" target="_blank" rel="noopener">@anovammtech</a></span>
+</footer>
 
 <script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
 <script>
 (function () {
   const L = window.LOJA || {};
@@ -130,18 +135,13 @@
     b.textContent = "発送先 · Endereço de envio: " + L.enderecoEnvio;
     b.classList.remove("hidden");
   }
-  if (L.garantia) document.getElementById("garantia").textContent = "保証 · Garantia: " + L.garantia;
-
   // Tabelas de preço (só aparecem para tipos com algum preço em assets/catalogo.json)
   fetch("assets/catalogo.json", { cache: "no-cache" }).then((r) => r.json()).then((cat) => {
     const wrap = document.getElementById("price-tables");
     Object.values(cat.tipos || {}).forEach((tp) => {
-      /* valores por serviço (enviados do caixa) */
-      /* serviços com opções (ex.: Hall Effect / TMR) viram uma linha por opção */
       const fixos = [];
       (tp.servicos || []).forEach((s) => {
         if (Array.isArray(s.opcoes) && s.opcoes.length) s.opcoes.forEach((o) => {
-          // preço por modelo vira uma linha por preço diferente (ex.: TMR PS5 / PS4 / Switch Pro)
           const pm = o.precoModelo || {}, byV = {};
           Object.keys(pm).forEach((m) => { (byV[pm[m]] = byV[pm[m]] || []).push(m); });
           const vs = Object.keys(byV);
@@ -153,7 +153,7 @@
       if (fixos.length) {
         const h0 = document.createElement("h3");
         h0.textContent = tp.nomeJa === tp.nome ? tp.nome : tp.nomeJa + " · " + tp.nome;
-        h0.style.cssText = "font-size:1rem;margin:16px 0 6px";
+        h0.style.cssText = "font-size:1.2rem;margin:16px 0 6px";
         const t0 = document.createElement("table"), b0 = t0.createTBody();
         fixos.forEach((s) => {
           const r = b0.insertRow(), c = r.insertCell();
@@ -171,7 +171,7 @@
       const cols = (tp.servicos || []).filter((s) => models.some((m) => typeof P[m][s.id] === "number"));
       const h = document.createElement("h3");
       h.textContent = tp.nomeJa === tp.nome ? tp.nome : tp.nomeJa + " · " + tp.nome;
-      h.style.cssText = "font-size:1rem;margin:16px 0 6px";
+      h.style.cssText = "font-size:1.2rem;margin:16px 0 6px";
       const box = document.createElement("div"); box.className = "table-scroll";
       const t = document.createElement("table"); box.appendChild(t);
       const head = t.createTHead().insertRow();

@@ -2,14 +2,16 @@
 <html lang="ja" data-lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>依頼完了 | Anova MM Tech</title>
-  <meta name="theme-color" content="#1e3a8a">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0b1730">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
   <script>
     (function () {
-      let l = null;
+      var l = null;
       try { l = localStorage.getItem("yuso-shuri-lang"); } catch (_) {}
       if (!l) l = /^pt/i.test(navigator.language || "") ? "pt" : "ja";
       document.documentElement.dataset.lang = document.documentElement.lang = l;
@@ -18,8 +20,18 @@
 </head>
 <body>
 
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="index.html" aria-label="Anova MM Tech"><b>ANOVA</b><span>MM TECH</span></a>
+    <div class="lang-toggle" role="group" aria-label="言語 / Idioma">
+      <button type="button" data-set-lang="ja">日本語</button>
+      <button type="button" data-set-lang="pt">Português</button>
+    </div>
+  </div>
+</header>
+
 <header class="top slim">
-  <div class="brand">ANOVA MM TECH · 郵送修理</div>
+  <div class="brand"><span lang="ja">ご依頼ありがとうございます</span><span lang="pt">Obrigado pelo pedido</span></div>
   <h1>✅ <span lang="ja">受け付けました</span><span lang="pt">Pedido recebido!</span></h1>
 </header>
 
@@ -33,16 +45,21 @@
       <span lang="ja">案内メールが届くまで、まだ発送しないでください。</span>
       <span lang="pt">Ainda não envie o aparelho: espere o nosso e-mail.</span>
     </div>
-    <p class="fine" style="text-align:left;margin-top:14px">
-      <span lang="ja">写真があれば、案内メールに返信して送ってください。</span>
-      <span lang="pt">Se tiver fotos do problema, mande respondendo ao nosso e-mail.</span>
+    <p class="hint" style="margin-top:14px">
+      <span lang="ja">写真があれば、案内メールに返信するか、WhatsAppで送ってください。</span>
+      <span lang="pt">Se tiver fotos do problema, responda nosso e-mail ou mande no WhatsApp.</span>
     </p>
   </div>
 
-  <a href="guia.html" class="btn btn-gray" style="display:block;margin-bottom:10px"><span lang="ja">送り方・FAQを見る</span><span lang="pt">Ver como enviar · FAQ</span></a>
-  <a href="index.html" class="btn btn-gray" style="display:block"><span lang="ja">トップへ戻る</span><span lang="pt">Voltar ao início</span></a>
+  <div style="display:grid;gap:10px">
+    <a href="guia.html" class="btn btn-gray"><span lang="ja">送り方・FAQを見る</span><span lang="pt">Ver como enviar · FAQ</span></a>
+    <a data-wa href="https://wa.me/819092067813" target="_blank" rel="noopener" class="btn btn-wa"><span lang="ja">WhatsAppで写真を送る</span><span lang="pt">Mandar fotos no WhatsApp</span></a>
+    <a href="index.html" class="btn btn-gray"><span lang="ja">トップへ戻る</span><span lang="pt">Voltar ao início</span></a>
+  </div>
 </main>
 
-<footer>© Anova MM Tech</footer>
+<footer><span>© Anova MM Tech</span></footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
