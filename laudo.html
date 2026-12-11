@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja" data-lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>点検レポート | Anova MM Tech</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1730">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    (function () {
+      var l = null;
+      try { l = localStorage.getItem("yuso-shuri-lang"); } catch (_) {}
+      if (!l) l = /^pt/i.test(navigator.language || "") ? "pt" : "ja";
+      document.documentElement.dataset.lang = document.documentElement.lang = l;
+    })();
+  </script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="index.html" aria-label="Anova MM Tech"><b>ANOVA</b><span>MM TECH</span></a>
+    <div class="lang-toggle" role="group" aria-label="言語 / Idioma">
+      <button type="button" data-set-lang="ja">日本語</button>
+      <button type="button" data-set-lang="pt">Português</button>
+    </div>
+  </div>
+</header>
+
+<header class="top">
+  <div class="brand"><span lang="ja">コントローラー点検レポート</span><span lang="pt">Laudo do controle</span></div>
+  <h1 id="l-model">DualSense</h1>
+  <p id="l-meta"></p>
+</header>
+
+<main class="wrap">
+  <div class="box box-warn hidden" id="l-err" role="alert">
+    <span lang="ja">レポートを開けませんでした。お店から届いたリンクをもう一度開くか、QRコードを読み取ってください。</span>
+    <span lang="pt">Não foi possível abrir o laudo. Abra de novo o link que a loja mandou ou leia o QR code.</span>
+  </div>
+
+  <div class="hidden" id="l-ok">
+    <section class="card">
+      <h2><span lang="ja">点検結果</span><span lang="pt">Resultado dos testes</span> <small id="l-sum"></small></h2>
+      <div class="table-scroll"><table><tbody id="l-items"></tbody></table></div>
+    </section>
+
+    <section class="card hidden" id="l-sticks">
+      <h2><span lang="ja">スティックの精度</span><span lang="pt">Precisão dos analógicos</span></h2>
+      <p class="hint" style="margin-top:0"><span lang="ja">数値が小さいほど良好です。ドリフト＝手を離した時のズレ、真円誤差＝一周回した時のゆがみ。</span><span lang="pt">Quanto menor, melhor. Drift = desvio com o analógico solto; circularidade = erro ao girar em volta.</span></p>
+      <div class="table-scroll"><table>
+        <thead><tr><th></th><th class="num"><span lang="ja">修理前</span><span lang="pt">Antes</span></th><th class="num"><span lang="ja">修理後</span><span lang="pt">Depois</span></th></tr></thead>
+        <tbody id="l-drift"></tbody>
+      </table></div>
+    </section>
+
+    <section class="card hidden" id="l-obs-card">
+      <h2><span lang="ja">技術者からのコメント</span><span lang="pt">Observações do técnico</span></h2>
+      <p class="obs" id="l-obs"></p>
+    </section>
+
+    <p class="hint"><span lang="ja">このレポートは点検日時点の状態です。ご不明な点はWhatsAppでお気軽にどうぞ。</span><span lang="pt">Este laudo mostra o estado do controle no dia do teste. Dúvidas? Fale com a gente no WhatsApp.</span></p>
+  </div>
+</main>
+
+<footer>
+  <span>© Anova MM Tech · <span lang="ja">愛知県西尾市</span><span lang="pt">Nishio-shi, Aichi</span></span>
+  <span><a data-wa href="https://wa.me/819092067813" target="_blank" rel="noopener">WhatsApp 090-9206-7813</a> · <a href="https://www.instagram.com/anovammtech/" target="_blank" rel="noopener">@anovammtech</a></span>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  // ids iguais aos de assets/controle.js
+  var ITEMS = {
+    btn: ["ボタン", "Botões"], dpad: ["十字キー", "Direcional"], stl: ["左スティック", "Analógico esquerdo"], str: ["右スティック", "Analógico direito"],
+    l2: ["L2トリガー", "Gatilho L2"], r2: ["R2トリガー", "Gatilho R2"], adp: ["アダプティブトリガー", "Gatilhos adaptativos"], tp: ["タッチパッド", "Touchpad"],
+    imu: ["モーションセンサー", "Sensor de movimento"], vib: ["振動", "Vibração"], led: ["ライトバー・LED", "Lightbar e LEDs"], mic: ["ミュートボタン・LED", "Botão e LED do mute"],
+    bat: ["バッテリー", "Bateria"], usb: ["USB-C端子", "Conector USB-C"], edg: ["背面ボタン・Fn（Edge）", "Botões traseiros e Fn (Edge)"]
+  };
+  function bi(ja, pt) {
+    var f = document.createDocumentFragment(), a = document.createElement("span"), b = document.createElement("span");
+    a.lang = "ja"; a.textContent = ja; b.lang = "pt"; b.textContent = pt; f.append(a, b); return f;
+  }
+  // o #hash vem de qualquer link: tudo é validado e só entra como texto
+  function str(v, max) { return typeof v === "string" ? v.slice(0, max) : ""; }
+  function num(v) { return typeof v === "number" && isFinite(v) && v >= 0 && v <= 100 ? v : null; }
+  function pair(v) { return Array.isArray(v) ? [num(v[0]), num(v[1])] : [null, null]; }
+  function decode(h) {
+    var m = /^#v1\.([A-Za-z0-9_-]{1,4000})$/.exec(h);
+    if (!m) return null;
+    var b = atob(m[1].replace(/-/g, "+").replace(/_/g, "/")), u = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    var o = JSON.parse(new TextDecoder().decode(u));
+    if (!o || o.v !== 1 || typeof o.i !== "object" || !o.i) return null;
+    var items = {};
+    Object.keys(ITEMS).forEach(function (k) { var s = o.i[k]; if (s === 1 || s === 2) items[k] = s; });
+    return {
+      m: str(o.m, 40) || "DualSense", d: /^\d{4}-\d{2}-\d{2}$/.test(o.d) ? o.d : "", s: str(o.s, 24), n: str(o.n, 20), c: str(o.c, 40), o: str(o.o, 400),
+      i: items, edge: /edge/i.test(o.m), da: pair(o.da), dd: pair(o.dd), ca: pair(o.ca), cd: pair(o.cd)
+    };
+  }
+  var D = null;
+  try { D = decode(location.hash); } catch (_) { D = null; }
+  if (!D) { $("l-err").classList.remove("hidden"); return; }
+  $("l-ok").classList.remove("hidden");
+
+  $("l-model").textContent = D.m;
+  var meta = $("l-meta"), p = D.d.split("-");
+  if (D.d) meta.append(bi("点検日 " + p.join("/"), "Testado em " + p[2] + "/" + p[1] + "/" + p[0]));
+  if (D.c) { meta.append(" · "); meta.append(bi(D.c + " 様", "Cliente: " + D.c)); }
+  if (D.n) { meta.append(" · "); meta.append(bi("受付番号 " + D.n, "Pedido " + D.n)); }
+  if (D.s) { meta.append(" · "); meta.append(bi("シリアル " + D.s, "Série " + D.s)); }
+
+  var tb = $("l-items"), ok = 0, bad = 0;
+  Object.keys(ITEMS).forEach(function (k) {
+    if (k === "edg" && !D.edge) return;
+    var st = D.i[k] || 0, tr = document.createElement("tr"), a = document.createElement("td"), b = document.createElement("td");
+    a.append(bi(ITEMS[k][0], ITEMS[k][1]));
+    b.className = "num " + ["badge-na", "badge-ok", "badge-bad"][st];
+    b.append(st === 1 ? bi("✓ 正常", "✓ OK") : st === 2 ? bi("✕ 問題あり", "✕ Problema") : bi("未確認", "Não testado"));
+    if (st === 1) ok++; if (st === 2) bad++;
+    tr.append(a, b); tb.append(tr);
+  });
+  $("l-sum").append(bi("正常 " + ok + " · 問題 " + bad, ok + " OK · " + bad + " problema" + (bad === 1 ? "" : "s")));
+
+  function pct(v) { return v == null ? "—" : v.toFixed(1) + "%"; }
+  var rows = [["左 ドリフト", "Esquerdo · drift", D.da[0], D.dd[0]], ["右 ドリフト", "Direito · drift", D.da[1], D.dd[1]],
+              ["左 真円誤差", "Esquerdo · circularidade", D.ca[0], D.cd[0]], ["右 真円誤差", "Direito · circularidade", D.ca[1], D.cd[1]]];
+  rows.forEach(function (r) {
+    if (r[2] == null && r[3] == null) return;
+    var tr = document.createElement("tr"), a = document.createElement("td"), b = document.createElement("td"), c = document.createElement("td");
+    a.append(bi(r[0], r[1])); b.className = c.className = "num"; b.textContent = pct(r[2]); c.textContent = pct(r[3]);
+    if (r[3] != null) c.style.fontWeight = "700";
+    tr.append(a, b, c); $("l-drift").append(tr);
+  });
+  if ($("l-drift").children.length) $("l-sticks").classList.remove("hidden");
+  if (D.o) { $("l-obs").textContent = D.o; $("l-obs-card").classList.remove("hidden"); }
+  addEventListener("hashchange", function () { location.reload(); });
+})();
+</script>
+</body>
+</html>

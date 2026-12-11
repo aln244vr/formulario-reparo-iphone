@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Bancada DualSense | Anova MM Tech</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1730">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="index.html" aria-label="Anova MM Tech"><b>ANOVA</b><span>MM TECH</span></a>
+    <nav class="menu" aria-label="Menu">
+      <a href="#diag">Diagnóstico</a>
+      <a href="#calib">Calibração</a>
+      <a href="#laudo">Laudo</a>
+    </nav>
+  </div>
+</header>
+
+<header class="top">
+  <div class="brand">BANCADA TÉCNICA</div>
+  <h1>Controle DualSense</h1>
+  <p>Diagnóstico ao vivo, calibração dos analógicos e laudo para o cliente. Chrome ou Edge no computador, com cabo USB.</p>
+</header>
+
+<main class="wrap wide">
+  <div class="bench">
+
+    <!-- Conexão: vazio / carregando / erro / conectado -->
+    <section class="card lift span" id="conn" aria-live="polite">
+      <h2>Conexão <small id="conn-pill" class="pill">sem controle</small></h2>
+      <div class="box box-warn hidden" id="no-hid">
+        <b>Este navegador não tem WebHID.</b> Abra esta página no <b>Google Chrome</b> ou no <b>Microsoft Edge</b> do computador (Windows ou Mac). Celular, iPhone, Safari e Firefox não funcionam.
+      </div>
+      <div id="st-empty">
+        <p style="margin-top:0">Ligue o DualSense no computador com um <b>cabo USB de dados</b> e toque em Conectar. Na janela que abrir, escolha o controle.</p>
+        <button type="button" class="btn btn-primary" id="btn-connect">Conectar controle</button>
+      </div>
+      <p class="hidden pulse" id="st-loading">Lendo o controle…</p>
+      <div class="box box-warn hidden" id="st-error" role="alert"></div>
+      <div class="hidden" id="st-ok">
+        <dl class="kv" id="info"></dl>
+        <div class="btns" style="margin-top:14px">
+          <button type="button" class="btn btn-gray" id="btn-disconnect">Desconectar</button>
+          <button type="button" class="btn btn-gray" id="btn-new">Próximo controle (limpar tudo)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Analógicos -->
+    <section class="card need-dev hidden" id="diag">
+      <h2>Analógicos</h2>
+      <div class="sticks">
+        <div class="stick">
+          <b>Esquerdo</b>
+          <canvas id="cv-l" width="440" height="440" role="img" aria-label="Posição do analógico esquerdo"></canvas>
+          <div class="nums" id="nums-l">X 0.000 · Y 0.000</div>
+          <div><span class="big" id="circ-l">—</span><div class="nums">circularidade</div></div>
+        </div>
+        <div class="stick">
+          <b>Direito</b>
+          <canvas id="cv-r" width="440" height="440" role="img" aria-label="Posição do analógico direito"></canvas>
+          <div class="nums" id="nums-r">X 0.000 · Y 0.000</div>
+          <div><span class="big" id="circ-r">—</span><div class="nums">circularidade</div></div>
+        </div>
+      </div>
+      <p class="hint">Gire os dois analógicos devagar, encostando na borda, 2 voltas. A circularidade aparece quando a volta estiver completa (quanto menor, melhor).</p>
+      <div class="btns">
+        <button type="button" class="btn btn-ghost" id="btn-center">Medir centro (solte 2 s)</button>
+        <button type="button" class="btn btn-gray" id="btn-circ-reset">Zerar circularidade</button>
+      </div>
+      <table style="margin-top:12px" id="center-tbl" class="hidden">
+        <thead><tr><th></th><th class="num">Drift no centro</th><th class="num">Zona morta sugerida</th></tr></thead>
+        <tbody>
+          <tr><td>Esquerdo</td><td class="num" id="c-drift-l">—</td><td class="num" id="c-dz-l">—</td></tr>
+          <tr><td>Direito</td><td class="num" id="c-drift-r">—</td><td class="num" id="c-dz-r">—</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Botões -->
+    <section class="card need-dev hidden">
+      <h2>Botões <small id="keys-count">0 testados</small></h2>
+      <div class="keys" id="keys"></div>
+      <p class="hint">Aperte cada botão: ele acende enquanto está apertado e fica com a faixa verde depois de testado. Toque num botão para marcar ou desmarcar à mão.</p>
+    </section>
+
+    <!-- Gatilhos -->
+    <section class="card need-dev hidden">
+      <h2>Gatilhos <small>curso 0–255</small></h2>
+      <div class="bar-row"><b>L2</b><div class="meterbar"><i id="bar-l2" style="width:0"></i></div><span id="val-l2">0 · máx 0</span></div>
+      <div class="bar-row"><b>R2</b><div class="meterbar"><i id="bar-r2" style="width:0"></i></div><span id="val-r2">0 · máx 0</span></div>
+      <p class="hint">Aperte cada gatilho até o fim. O curso está completo quando o máximo chega a 250 ou mais e volta a 0.</p>
+    </section>
+
+    <!-- Touchpad -->
+    <section class="card need-dev hidden">
+      <h2>Touchpad <small id="touch-info">0 dedos</small></h2>
+      <canvas class="touch" id="cv-touch" width="960" height="540" role="img" aria-label="Posição dos dedos no touchpad"></canvas>
+      <p class="hint">Passe 1 dedo por toda a área e depois encoste 2 dedos ao mesmo tempo.</p>
+    </section>
+
+    <!-- Movimento -->
+    <section class="card need-dev hidden">
+      <h2>Movimento <small id="imu-info">gire o controle</small></h2>
+      <div id="imu"></div>
+      <p class="hint">Valores brutos do giroscópio e do acelerômetro. Parado, o giroscópio fica perto de 0; mexendo, os números mudam.</p>
+    </section>
+
+    <!-- Testes de saída -->
+    <section class="card need-dev hidden">
+      <h2>Testes de saída</h2>
+      <div class="field"><span class="label-b">Vibração</span>
+        <div class="btns"><button type="button" class="btn btn-ghost" data-out="vib-l">Motor esquerdo</button><button type="button" class="btn btn-ghost" data-out="vib-r">Motor direito</button></div></div>
+      <div class="field"><span class="label-b">Gatilhos adaptativos</span>
+        <div class="btns"><button type="button" class="btn btn-ghost" data-out="trig-on">Ligar resistência</button><button type="button" class="btn btn-gray" data-out="trig-off">Desligar</button></div></div>
+      <div class="field"><span class="label-b">Lightbar</span>
+        <div class="btns">
+          <button type="button" class="btn btn-gray" data-out="lb" data-rgb="255,0,0">Vermelho</button>
+          <button type="button" class="btn btn-gray" data-out="lb" data-rgb="0,255,0">Verde</button>
+          <button type="button" class="btn btn-gray" data-out="lb" data-rgb="0,0,255">Azul</button>
+          <button type="button" class="btn btn-gray" data-out="lb" data-rgb="255,255,255">Branco</button>
+          <button type="button" class="btn btn-gray" data-out="lb" data-rgb="0,0,0">Apagar</button>
+        </div></div>
+      <div class="field"><span class="label-b">LEDs de jogador</span>
+        <div class="btns"><button type="button" class="btn btn-ghost" data-out="leds">Testar os 5 LEDs</button><button type="button" class="btn btn-gray" data-out="leds-off">Apagar</button></div></div>
+      <div class="field" style="margin-bottom:0"><span class="label-b">LED do mute</span>
+        <div class="btns"><button type="button" class="btn btn-gray" data-out="mute" data-v="1">Ligar</button><button type="button" class="btn btn-gray" data-out="mute" data-v="2">Piscar</button><button type="button" class="btn btn-gray" data-out="mute" data-v="0">Desligar</button></div></div>
+      <p class="msg" id="out-msg" role="status"></p>
+    </section>
+
+    <!-- Calibração -->
+    <section class="card need-seen hidden span" id="calib">
+      <h2>Calibração dos analógicos <small>grava no controle</small></h2>
+      <div class="box box-warn" style="margin-bottom:12px">
+        Só DualSense <b>original</b> e com <b>cabo USB</b>. A calibração fica <b>gravada no controle</b> (vale no PS5 e no PC). Não desconecte o cabo durante a gravação. Cada botão de gravar pede <b>2 toques</b>.
+      </div>
+      <div class="box box-info hidden" id="cal-edge" style="margin-bottom:12px">DualSense Edge: a calibração por aqui ainda não está liberada (o Edge usa outra sequência de gravação). Os outros testes funcionam.</div>
+      <ol class="guide">
+        <li><b>Medir ANTES</b><span>Solte os analógicos. Se já girou os dois (circularidade com número), ela entra junto.</span>
+          <div class="btns" style="margin-top:6px"><button type="button" class="btn btn-ghost" id="btn-before">Medir antes</button></div></li>
+        <li><b>Calibrar o centro</b><span>Solte os analógicos e não toque no controle até terminar.</span>
+          <div class="btns" style="margin-top:6px"><button type="button" class="btn btn-ghost" id="btn-cal-center" data-cal>Calibrar centro</button></div></li>
+        <li><b>Calibrar o alcance</b><span>Depois de começar, gire os dois analógicos devagar, encostando na borda: 2 voltas para um lado e 2 para o outro. Toque em Concluir.</span>
+          <div class="btns" style="margin-top:6px"><button type="button" class="btn btn-ghost" id="btn-cal-range" data-cal>Calibrar alcance</button></div>
+          <div class="hidden" id="range-panel" style="margin-top:10px">
+            <div class="bar-row"><b>%</b><div class="meterbar"><i id="range-bar" style="width:0"></i></div><span id="range-txt">0%</span></div>
+            <button type="button" class="btn btn-primary" id="btn-range-done" disabled>Concluir e gravar</button>
+          </div></li>
+        <li><b>Medir DEPOIS</b><span>Zere a circularidade, gire de novo os dois analógicos e solte. Depois toque em Medir depois.</span>
+          <div class="btns" style="margin-top:6px"><button type="button" class="btn btn-ghost" id="btn-after">Medir depois</button></div></li>
+      </ol>
+      <p class="msg" id="cal-msg" role="status"></p>
+      <div class="table-scroll">
+        <table style="margin-top:8px">
+          <thead><tr><th></th><th class="num">Drift antes</th><th class="num">Drift depois</th><th class="num">Circ. antes</th><th class="num">Circ. depois</th></tr></thead>
+          <tbody>
+            <tr><td>Esquerdo</td><td class="num" id="ba-da-l">—</td><td class="num" id="ba-dd-l">—</td><td class="num" id="ba-ca-l">—</td><td class="num" id="ba-cd-l">—</td></tr>
+            <tr><td>Direito</td><td class="num" id="ba-da-r">—</td><td class="num" id="ba-dd-r">—</td><td class="num" id="ba-ca-r">—</td><td class="num" id="ba-cd-r">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Laudo -->
+    <section class="card need-seen hidden span" id="laudo">
+      <h2>Laudo para o cliente</h2>
+      <p class="hint" style="margin-top:0">Os itens testados aqui ficam OK sozinhos; confira e marque o resto. O laudo abre no celular do cliente em japonês ou português.</p>
+      <div id="checklist"></div>
+      <div class="row stack-sm" style="margin-top:14px">
+        <div class="field"><label for="f-order">Nº do pedido (opcional)</label><input type="text" id="f-order" maxlength="20" autocomplete="off"></div>
+        <div class="field"><label for="f-client">Cliente (opcional)</label><input type="text" id="f-client" maxlength="40" autocomplete="off" placeholder="Só o primeiro nome"></div>
+      </div>
+      <div class="field"><label for="f-obs">Observações do técnico</label><textarea id="f-obs" rows="3" maxlength="400" placeholder="Ex.: trocados os 2 analógicos por TMR. Garantia de 90 dias."></textarea>
+        <div class="hint">O texto vai como você escrever (em português ou japonês).</div></div>
+      <button type="button" class="btn btn-primary" id="btn-laudo">Gerar laudo</button>
+      <div class="hidden" id="laudo-out">
+        <div class="qr" id="qr" role="img" aria-label="QR code do laudo"></div>
+        <div class="linkbox" id="laudo-link"></div>
+        <div class="btns" style="margin-top:10px">
+          <button type="button" class="btn btn-ghost" id="btn-copy">Copiar link</button>
+          <a class="btn btn-gray" id="btn-open" href="#" target="_blank" rel="noopener">Abrir laudo</a>
+        </div>
+        <p class="hint">Os dados ficam só dentro do link (não vão para nenhum servidor). Mande pelo WhatsApp ou mostre o QR na entrega.</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <span>© Anova MM Tech · Bancada técnica (uso interno)</span>
+  <span>Protocolo do DualSense baseado no projeto <a href="https://github.com/dualshock-tools/dualshock-tools.github.io" target="_blank" rel="noopener">dualshock-tools</a> (licença MIT).</span>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="assets/controle.js"></script>
+</body>
+</html>

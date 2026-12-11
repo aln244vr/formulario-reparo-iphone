@@ -16,6 +16,8 @@ window.LOJA = {
   // Contatos usados nos botões do site (vitrine, guia, confirmação)
   whatsapp: "090-9206-7813",
   instagram: "anovammtech",
+  // Endereço público do site: o link do laudo (controle.html → laudo.html) aponta para cá
+  site: "https://aln244vr.github.io/formulario-reparo-iphone/",
 };
 
 /*
